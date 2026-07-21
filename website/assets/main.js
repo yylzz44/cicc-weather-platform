@@ -327,6 +327,7 @@ async function initRiskMap(reportData) {
     (reportData.focus_districts || []).map((district) => String(district.code)),
   );
   const renderedCodes = new Set();
+  const interactions = createMapInteractionController(stage, tooltip, reportData);
 
   Object.entries(positions).forEach(([code, position]) => {
     if (!focusCodes.has(String(code))) {
@@ -355,14 +356,11 @@ async function initRiskMap(reportData) {
     marker.style.top = `${position.y}%`;
     marker.title = buildMarkerLabel(district, reportData);
     marker.setAttribute("aria-label", buildMarkerLabel(district, reportData));
+    marker.setAttribute("aria-controls", tooltip.id);
+    marker.setAttribute("aria-expanded", "false");
+    marker.setAttribute("aria-pressed", "false");
 
-    marker.addEventListener("mouseenter", () => activateDistrict(code, district, marker, stage, tooltip, reportData));
-    marker.addEventListener("focus", () => activateDistrict(code, district, marker, stage, tooltip, reportData));
-    marker.addEventListener("click", (event) => {
-      event.stopPropagation();
-      activateDistrict(code, district, marker, stage, tooltip, reportData);
-    });
-    marker.addEventListener("mouseleave", () => deactivateDistrict(tooltip));
+    interactions.bindMarker(marker, district);
 
     markersLayer.appendChild(marker);
     renderedCodes.add(String(code));
@@ -374,21 +372,7 @@ async function initRiskMap(reportData) {
     }
   });
 
-  bindFocusListInteractions(stage, tooltip, districtsByCode, reportData);
-
-  stage.addEventListener("click", (event) => {
-    if (!event.target.closest(".district-risk-marker")) {
-      clearActiveDistrict();
-      closeTooltip(tooltip);
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      clearActiveDistrict();
-      closeTooltip(tooltip);
-    }
-  });
+  interactions.bindFocusList(districtsByCode);
 }
 
 function setupMapImageState(stage, image, imageError) {
@@ -450,6 +434,10 @@ function initMapFilters() {
         (risk === "all" || marker.dataset.riskLevel === risk);
       marker.hidden = !visible;
     });
+
+    document.querySelector("#chongqing-risk-map")?.dispatchEvent(
+      new CustomEvent("riskmapfilterchange"),
+    );
 
     const result = form.querySelector(".filter-result");
     if (result) result.textContent = `显示 ${visibleCount} 个重点区县`;
@@ -1040,30 +1028,185 @@ function buildMarkerLabel(district, reportData) {
   return `${district.name}，${displayLabel(reportData, "risk_level", district.risk_level)}，风险分数${district.risk_score}`;
 }
 
-function activateDistrict(code, district, marker, stage, tooltip, reportData) {
-  clearActiveDistrict();
-  marker.dataset.active = "true";
-  const listItem = document.querySelector(`.district-focus-item[data-district-code="${cssEscape(String(code))}"]`);
-  if (listItem) {
-    listItem.dataset.active = "true";
-  }
-  showTooltip(district, marker, stage, tooltip, reportData);
-}
+function createMapInteractionController(stage, tooltip, reportData) {
+  const section = stage.closest(".district-map-section") || document;
+  let hoveredMarker = null;
+  let pinnedMarker = null;
 
-function clearActiveDistrict() {
-  document.querySelectorAll(".district-risk-marker[data-active='true'], .district-focus-item[data-active='true']").forEach((item) => {
-    delete item.dataset.active;
+  tooltip.id = tooltip.id || `${stage.id || "risk-map"}-tooltip`;
+  tooltip.setAttribute("aria-live", "polite");
+  tooltip.setAttribute("aria-atomic", "true");
+
+  const getListItem = (marker) =>
+    section.querySelector(
+      `.district-focus-item[data-district-code="${cssEscape(marker.dataset.districtCode)}"]`,
+    );
+
+  const clearActiveVisuals = () => {
+    stage.querySelectorAll(".district-risk-marker[data-active='true']").forEach((marker) => {
+      delete marker.dataset.active;
+    });
+    section.querySelectorAll(".district-focus-item[data-active='true']").forEach((item) => {
+      delete item.dataset.active;
+    });
+  };
+
+  const setActiveVisuals = (marker) => {
+    clearActiveVisuals();
+    marker.dataset.active = "true";
+    const listItem = getListItem(marker);
+    if (listItem) listItem.dataset.active = "true";
+  };
+
+  const resetPinnedAccessibility = () => {
+    stage.querySelectorAll(".district-risk-marker").forEach((marker) => {
+      delete marker.dataset.pinned;
+      marker.setAttribute("aria-expanded", "false");
+      marker.setAttribute("aria-pressed", "false");
+    });
+    section.querySelectorAll(".district-focus-item[data-district-code]").forEach((item) => {
+      delete item.dataset.pinned;
+      item.setAttribute("aria-expanded", "false");
+      item.setAttribute("aria-pressed", "false");
+    });
+  };
+
+  const renderMarker = (marker, district, isPinned) => {
+    setActiveVisuals(marker);
+    showTooltip(district, marker, stage, tooltip, reportData, isPinned);
+  };
+
+  const clearTransient = (marker = hoveredMarker, trigger = null) => {
+    if (pinnedMarker || !marker || hoveredMarker !== marker) return;
+    if (trigger && (document.activeElement === trigger || trigger.matches(":hover"))) return;
+    hoveredMarker = null;
+    clearActiveVisuals();
+    delete stage.dataset.tooltipPinned;
+    closeTooltip(tooltip);
+  };
+
+  const showTransient = (marker, district) => {
+    if (pinnedMarker) return;
+    hoveredMarker = marker;
+    renderMarker(marker, district, false);
+  };
+
+  const closePinned = () => {
+    if (!pinnedMarker) return;
+    pinnedMarker = null;
+    hoveredMarker = null;
+    resetPinnedAccessibility();
+    clearActiveVisuals();
+    delete stage.dataset.tooltipPinned;
+    closeTooltip(tooltip);
+  };
+
+  const togglePinned = (marker, district) => {
+    if (pinnedMarker === marker) {
+      closePinned();
+      return;
+    }
+
+    resetPinnedAccessibility();
+    pinnedMarker = marker;
+    hoveredMarker = null;
+    marker.dataset.pinned = "true";
+    marker.setAttribute("aria-expanded", "true");
+    marker.setAttribute("aria-pressed", "true");
+    const listItem = getListItem(marker);
+    if (listItem) {
+      listItem.dataset.pinned = "true";
+      listItem.setAttribute("aria-expanded", "true");
+      listItem.setAttribute("aria-pressed", "true");
+    }
+    renderMarker(marker, district, true);
+  };
+
+  const bindTemporaryEvents = (trigger, marker, district) => {
+    trigger.addEventListener("mouseenter", () => {
+      if (window.matchMedia("(min-width: 768px) and (hover: hover)").matches) {
+        showTransient(marker, district);
+      }
+    });
+    trigger.addEventListener("focus", () => {
+      if (trigger.matches(":focus-visible")) showTransient(marker, district);
+    });
+    trigger.addEventListener("mouseleave", () => {
+      if (window.matchMedia("(min-width: 768px) and (hover: hover)").matches) {
+        clearTransient(marker);
+      }
+    });
+    trigger.addEventListener("blur", () => clearTransient(marker, trigger));
+  };
+
+  const bindMarker = (marker, district) => {
+    bindTemporaryEvents(marker, marker, district);
+    marker.addEventListener("click", (event) => {
+      event.stopPropagation();
+      togglePinned(marker, district);
+    });
+  };
+
+  const bindFocusList = (districtsByCode) => {
+    section.querySelectorAll(".district-focus-item[data-district-code]").forEach((item) => {
+      const district = districtsByCode.get(String(item.dataset.districtCode));
+      const marker = stage.querySelector(
+        `.district-risk-marker[data-district-code="${cssEscape(item.dataset.districtCode)}"]`,
+      );
+      if (!district || !marker) return;
+
+      item.setAttribute("role", "button");
+      item.setAttribute("aria-controls", tooltip.id);
+      item.setAttribute("aria-expanded", "false");
+      item.setAttribute("aria-pressed", "false");
+      bindTemporaryEvents(item, marker, district);
+      item.addEventListener("click", () => togglePinned(marker, district));
+      item.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        togglePinned(marker, district);
+      });
+    });
+  };
+
+  tooltip.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (event.target.closest("[data-map-tooltip-close]")) closePinned();
   });
+
+  stage.addEventListener("click", (event) => {
+    if (event.target.closest(".district-risk-marker") || tooltip.contains(event.target)) return;
+    if (pinnedMarker) {
+      event.preventDefault();
+      closePinned();
+    } else {
+      clearTransient();
+    }
+  });
+
+  stage.addEventListener("riskmapfilterchange", () => {
+    if (pinnedMarker?.hidden) closePinned();
+    if (hoveredMarker?.hidden) clearTransient(hoveredMarker);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (pinnedMarker) closePinned();
+    else clearTransient();
+  });
+
+  return { bindMarker, bindFocusList };
 }
 
-function deactivateDistrict(tooltip) {
-  clearActiveDistrict();
-  closeTooltip(tooltip);
-}
-
-function showTooltip(district, marker, stage, tooltip, reportData) {
+function showTooltip(district, marker, stage, tooltip, reportData, isPinned = false) {
+  const closeButton = isPinned
+    ? '<button class="risk-map-tooltip-close" type="button" aria-label="关闭区县详情" data-map-tooltip-close><span aria-hidden="true"></span></button>'
+    : "";
   tooltip.innerHTML = `
-    <strong>${escapeHtml(district.name || "")}</strong>
+    <div class="risk-map-tooltip-heading">
+      <strong>${escapeHtml(district.name || "")}</strong>
+      ${closeButton}
+    </div>
     <span>天气：${escapeHtml(district.weather || "")}</span>
     <span>当前温度：${escapeHtml(district.temp_current ?? "")}℃</span>
     <span>温度范围：${escapeHtml(district.temp_min ?? "")}℃ - ${escapeHtml(district.temp_max ?? "")}℃</span>
@@ -1074,6 +1217,12 @@ function showTooltip(district, marker, stage, tooltip, reportData) {
     <span>主要风险：${escapeHtml(displayLabel(reportData, "risk_type", district.primary_risk))}</span>
     <span>${escapeHtml(district.reason || "")}</span>
   `;
+
+  tooltip.dataset.pinned = String(isPinned);
+  stage.dataset.tooltipPinned = String(isPinned);
+  tooltip.setAttribute("role", isPinned ? "dialog" : "tooltip");
+  if (isPinned) tooltip.setAttribute("aria-label", `${district.name || "区县"}详情`);
+  else tooltip.removeAttribute("aria-label");
 
   openMotionTooltip(tooltip);
   const markerRect = marker.getBoundingClientRect();
@@ -1100,21 +1249,6 @@ function showTooltip(district, marker, stage, tooltip, reportData) {
 
 function closeTooltip(tooltip) {
   closeMotionTooltip(tooltip);
-}
-
-function bindFocusListInteractions(stage, tooltip, districtsByCode, reportData) {
-  document.querySelectorAll(".district-focus-item[data-district-code]").forEach((item) => {
-    const code = item.dataset.districtCode;
-    const district = districtsByCode.get(String(code));
-    const marker = document.querySelector(`.district-risk-marker[data-district-code="${cssEscape(String(code))}"]`);
-    if (!district || !marker) return;
-
-    item.addEventListener("mouseenter", () => activateDistrict(code, district, marker, stage, tooltip, reportData));
-    item.addEventListener("focus", () => activateDistrict(code, district, marker, stage, tooltip, reportData));
-    item.addEventListener("click", () => activateDistrict(code, district, marker, stage, tooltip, reportData));
-    item.addEventListener("mouseleave", () => deactivateDistrict(tooltip));
-    item.addEventListener("blur", () => deactivateDistrict(tooltip));
-  });
 }
 
 function displayLabel(reportData, category, value) {
