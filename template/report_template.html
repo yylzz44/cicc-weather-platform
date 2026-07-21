@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{page_description}}" />
+    <title>{{site_title}}</title>
+    <link rel="stylesheet" href="{{asset_prefix}}/style.css?v={{STYLE_VERSION}}" />
+  </head>
+  <body
+    data-weather-mode="{{weather_mode}}"
+    data-severity="{{severity}}"
+    data-risk-level="{{risk_level}}"
+    data-data-status="{{data_status_raw}}"
+  >
+    <div class="report-site-nav-shell">
+      <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+        <span>导航</span>
+      </button>
+      <nav class="site-navigation" id="site-navigation" aria-label="主要导航">
+        <div class="site-navigation-inner">
+          {{SITE_NAV_HTML}}
+        </div>
+      </nav>
+    </div>
+    <main class="page report-page">
+      <header class="site-header">
+        <div class="brand">
+          <img class="logo" src="{{asset_prefix}}/logo.png" alt="{{company_name}}" />
+          <div>
+            <p class="eyebrow">{{company_name}}</p>
+            <h1>{{report_name}}</h1>
+          </div>
+        </div>
+        <div class="report-meta">
+          <span>报告日期：{{report_date}}</span>
+          <span>更新时间：{{update_time}}</span>
+          <span>数据状态：{{data_status}}</span>
+          <a href="{{archive_link}}">历史日报</a>
+        </div>
+      </header>
+
+      <section class="mock-notice" aria-label="模拟数据说明">
+        <p>{{mock_notice}}</p>
+      </section>
+
+      <section class="report-hero">
+        <p class="eyebrow">{{hero_eyebrow}}</p>
+        <h2>{{hero_title}}</h2>
+        <p class="hero-subtitle">{{hero_subtitle}}</p>
+        <p>{{hero_summary}}</p>
+        <div class="hero-judgement">
+          <strong>{{hero_risk_level_text}}</strong>
+          <p>{{hero_key_judgement}}</p>
+        </div>
+        <dl class="hero-facts">
+          <div>
+            <dt>影响区域</dt>
+            <dd>{{hero_affected_area_text}}</dd>
+          </div>
+          <div>
+            <dt>持续时间</dt>
+            <dd>{{hero_duration_text}}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="featured-metrics" aria-label="今日核心气象指标">
+        <div class="section-heading">
+          <h2>今日精细气象指标</h2>
+          <p>按数据模型中的优先级生成首屏指标。</p>
+        </div>
+        <div class="metrics-grid">
+          {{FEATURED_METRICS_HTML}}
+        </div>
+      </section>
+
+      <div class="main-modules">
+        {{MAIN_MODULES_HTML}}
+      </div>
+
+      {{FORECAST_7D_HTML}}
+
+      <section class="service-section">
+        <div class="section-heading">
+          <h2>服务和品牌区</h2>
+          <p>灾害天气下的报案、咨询和服务提示。</p>
+        </div>
+        {{SERVICE_HTML}}
+      </section>
+
+      <section class="source-section">
+        <div class="section-heading">
+          <h2>数据来源与状态</h2>
+          <p>当前阶段必须明确区分模拟数据和计划接入来源。</p>
+        </div>
+        <div class="source-list">
+          {{SOURCES_HTML}}
+        </div>
+      </section>
+
+      <section class="disclaimer-section">
+        <div class="section-heading">
+          <h2>说明与免责声明</h2>
+        </div>
+        {{DISCLAIMER_HTML}}
+      </section>
+
+      <footer class="site-footer">
+        <p>{{company_name}}</p>
+        <p>服务热线：95585</p>
+        <p><a href="{{archive_link}}">历史日报</a></p>
+        <p>报告日期：{{report_date}}</p>
+        <p>生成时间：{{generated_time}}</p>
+      </footer>
+    </main>
+
+    <script type="application/json" id="report-data">
+{{REPORT_DATA_JSON}}
+    </script>
+    <script src="{{asset_prefix}}/main.js?v={{SCRIPT_VERSION}}"></script>
+  </body>
+</html>

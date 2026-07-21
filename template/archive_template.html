@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{PAGE_DESCRIPTION}}" />
+    <title>{{PAGE_TITLE}}</title>
+    <!-- 历史页面和日报页面共用同一份样式。 -->
+    <link rel="stylesheet" href="{{asset_prefix}}/style.css?v={{STYLE_VERSION}}" />
+  </head>
+  <body
+    data-page-key="history"
+    data-weather-mode="{{weather_mode}}"
+    data-severity="{{severity}}"
+    data-risk-level="{{risk_level}}"
+    data-data-status="{{data_status_raw}}"
+  >
+    <header class="site-shell-header">
+      <div class="site-shell-header-inner">
+        <a class="site-brand" href="index.html" aria-label="返回今日总览">
+          <img class="logo" src="{{asset_prefix}}/logo.png" alt="{{company_name}}" />
+          <span><strong>{{company_name}}</strong><small>{{report_name}}</small></span>
+        </a>
+        <div class="site-status"><span>{{report_date}}</span><span>更新 {{update_time}}</span><span>{{data_status}}</span></div>
+        <button class="site-nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="nav-toggle-icon" aria-hidden="true"></span><span>导航</span></button>
+      </div>
+      <nav class="site-navigation" id="site-navigation" aria-label="主要导航"><div class="site-navigation-inner">{{SITE_NAV_HTML}}</div></nav>
+    </header>
+
+    <div class="site-mock-notice" role="note"><div>{{mock_notice}}</div></div>
+
+    <main class="page archive-page site-page">
+      <header class="page-intro">
+        <p class="eyebrow">日报永久归档</p>
+        <h1>{{title}}</h1>
+        <p>历史日期保留完整长日报，便于回溯、打印和数据完整性检查。</p>
+      </header>
+      <section class="archive-section">
+        <ul class="archive-list">{{archive_items}}</ul>
+      </section>
+    </main>
+
+    <footer class="site-shell-footer"><div><strong>{{company_name}}</strong><span>全国统一服务热线 95585</span></div><div><a href="index.html">今日总览</a><a href="report.html">完整日报</a><span>生成时间 {{generated_time}}</span></div></footer>
+    <script type="application/json" id="report-data">
+{{REPORT_DATA_JSON}}
+    </script>
+    <script src="{{asset_prefix}}/main.js?v={{SCRIPT_VERSION}}"></script>
+  </body>
+</html>

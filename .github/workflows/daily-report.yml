@@ -1,0 +1,71 @@
+# 每日气象风险日报自动生成和发布任务。
+name: Daily Weather Report
+
+on:
+  # 手动触发，方便个人开发时随时测试。
+  workflow_dispatch:
+
+  # 定时触发；GitHub Actions 使用 UTC 时间，这里约等于北京时间每天 08:20。
+  schedule:
+    - cron: "20 0 * * *"
+
+permissions:
+  # 使用GitHub自动提供的GITHUB_TOKEN，不依赖自定义Secret。
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  # 避免同一时间多个发布任务互相覆盖。
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 生成并校验测试站
+    runs-on: ubuntu-latest
+
+    steps:
+      # 拉取当前仓库代码。
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      # 明确使用Python 3.12；生成和校验均只依赖标准库。
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # 当前仍使用模拟数据生成测试站，不获取真实官方气象数据。
+      - name: Generate report
+        run: python generator/generate_report.py
+
+      # 在上传前检查页面、资源、历史日报、37区县和模拟数据提示。
+      - name: Validate website
+        run: python generator/validate_publish.py
+
+      # 配置 GitHub Pages 发布环境。
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # 上传 website 目录作为静态站点产物。
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: website
+          # .nojekyll是Pages发布所需的隐藏文件，必须包含在产物中。
+          include-hidden-files: true
+
+  deploy:
+    name: 发布到GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    # 部署到 GitHub Pages。
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

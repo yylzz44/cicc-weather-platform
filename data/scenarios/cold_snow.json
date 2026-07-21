@@ -1,0 +1,1446 @@
+{
+  "report_date": "2026-07-10",
+  "issue_time": "2026-07-10 08:30",
+  "city": "重庆市",
+  "company_name": "中华财险重庆分公司",
+  "administrative_division": {
+    "version": "cq_2026_current",
+    "effective_date": "2026-01-25",
+    "district_count": 37,
+    "district_standard": "current_official",
+    "source_organization": "重庆市民政局",
+    "note": "当前模拟报告采用2026年现行37区县行政区划口径。"
+  },
+  "overall_risk_level": "高",
+  "weather_summary": "高海拔地区有低温雨雪及道路结冰风险，部分山区最低气温降至0℃以下。",
+  "temperature": {
+    "min": -3,
+    "max": 9
+  },
+  "precipitation": "山区有雨夹雪或小雪，局地积雪。",
+  "wind": "偏北风3至4级，局地阵风5级左右。",
+  "warnings": [
+    {
+      "type": "道路结冰",
+      "level": "黄色",
+      "area": "高海拔山区和桥梁隧道口"
+    },
+    {
+      "type": "寒潮",
+      "level": "蓝色",
+      "area": "渝东北和渝东南部分地区"
+    }
+  ],
+  "focus_areas": [
+    "城口县",
+    "开州区",
+    "奉节县",
+    "巫山县",
+    "巫溪县",
+    "武隆区",
+    "石柱土家族自治县",
+    "秀山土家族苗族自治县",
+    "酉阳土家族苗族自治县",
+    "彭水苗族土家族自治县"
+  ],
+  "insurance_tips": [
+    "山区车辆配备防滑设施。",
+    "农业设施做好保温防冻。",
+    "企业排查管线和设备冻损风险。"
+  ],
+  "data_sources": [
+    "本地开发测试模拟数据",
+    "正式版计划接入官方气象数据"
+  ],
+  "meta": {
+    "report_id": "cq-weather-risk-20260710-cold_snow-mock",
+    "report_date": "2026-07-10",
+    "report_date_text": "2026年7月10日",
+    "publish_time": "2026-07-10 08:30",
+    "update_time": "2026-07-10 08:30",
+    "generated_time": "2026-07-10 08:45",
+    "data_status": "normal",
+    "is_mock": true,
+    "mock_notice": "当前页面使用开发测试模拟数据，仅用于验证多天气情景生成能力，不代表2026年7月10日真实官方气象实况。",
+    "source_count": 3
+  },
+  "weather_mode": {
+    "primary": "cold_snow",
+    "severity": "high",
+    "keywords": [
+      "低温雨雪",
+      "道路结冰",
+      "寒潮"
+    ]
+  },
+  "hero": {
+    "eyebrow": "低温雨雪过程",
+    "title": "重庆高海拔地区有低温雨雪和道路结冰风险",
+    "subtitle": "气温明显下降，山区道路、农业设施和企业管线需重点防冻。",
+    "summary": "高海拔地区可能出现雨夹雪或小雪，桥梁、隧道口及背阴路段易结冰。",
+    "key_judgement": "渝东北和渝东南高海拔地区风险较高，夜间至清晨道路结冰概率最大。",
+    "affected_area_text": "渝东北、渝东南高海拔地区及山区交通路段",
+    "duration_text": "低温雨雪预计持续2至3天，道路结冰风险同步延续",
+    "risk_level": "high",
+    "risk_level_text": "高风险"
+  },
+  "metrics": [
+    {
+      "id": "temp_min",
+      "label": "最低气温",
+      "value": -3,
+      "unit": "℃",
+      "status": "danger",
+      "trend": "falling",
+      "priority": 1,
+      "description": "高海拔地区最低气温降至0℃以下"
+    },
+    {
+      "id": "temperature_drop",
+      "label": "降温幅度",
+      "value": 10,
+      "unit": "℃",
+      "status": "warning",
+      "trend": "falling",
+      "priority": 2,
+      "description": "部分区县降温幅度达到10℃"
+    },
+    {
+      "id": "snow_district_count",
+      "label": "雨雪区县",
+      "value": 10,
+      "unit": "个",
+      "status": "warning",
+      "trend": "stable",
+      "priority": 3,
+      "description": "预计10个区县出现雨雪天气"
+    },
+    {
+      "id": "icing_district_count",
+      "label": "道路结冰区县",
+      "value": 7,
+      "unit": "个",
+      "status": "danger",
+      "trend": "rising",
+      "priority": 4,
+      "description": "7个区县需重点防范道路结冰"
+    },
+    {
+      "id": "wind_level",
+      "label": "平均风力",
+      "value": 4,
+      "unit": "级",
+      "status": "attention",
+      "trend": "stable",
+      "priority": 5,
+      "description": "偏北风增强体感寒冷"
+    },
+    {
+      "id": "cold_duration",
+      "label": "低温持续时间",
+      "value": 3,
+      "unit": "天",
+      "status": "warning",
+      "trend": "stable",
+      "priority": 6,
+      "description": "低温过程预计持续3天"
+    }
+  ],
+  "districts": [
+    {
+      "code": "500157",
+      "name": "两江新区",
+      "short_name": "两江",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": 2,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500101",
+      "name": "万州区",
+      "short_name": "万州",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": -2,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500114",
+      "name": "黔江区",
+      "short_name": "黔江",
+      "region_group": "southeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": -1,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 80,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500102",
+      "name": "涪陵区",
+      "short_name": "涪陵",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 2,
+      "temp_max": 9,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 81,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500103",
+      "name": "渝中区",
+      "short_name": "渝中",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": 3,
+      "temp_max": 10,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 82,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500104",
+      "name": "大渡口区",
+      "short_name": "大渡口",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": 4,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500106",
+      "name": "沙坪坝区",
+      "short_name": "沙坪坝",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": 2,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500107",
+      "name": "九龙坡区",
+      "short_name": "九龙坡",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 3,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 80,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500108",
+      "name": "南岸区",
+      "short_name": "南岸",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": 4,
+      "temp_max": 9,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 81,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500109",
+      "name": "北碚区",
+      "short_name": "北碚",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": 2,
+      "temp_max": 10,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 82,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500113",
+      "name": "巴南区",
+      "short_name": "巴南",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": 3,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500115",
+      "name": "长寿区",
+      "short_name": "长寿",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 4,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500116",
+      "name": "江津区",
+      "short_name": "江津",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": 2,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 80,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500117",
+      "name": "合川区",
+      "short_name": "合川",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": 3,
+      "temp_max": 9,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 81,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500118",
+      "name": "永川区",
+      "short_name": "永川",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": 4,
+      "temp_max": 10,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 82,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500119",
+      "name": "南川区",
+      "short_name": "南川",
+      "region_group": "southeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 0,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500110",
+      "name": "綦江区",
+      "short_name": "綦江",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": 3,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500111",
+      "name": "大足区",
+      "short_name": "大足",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": 4,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 80,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500120",
+      "name": "璧山区",
+      "short_name": "璧山",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": 2,
+      "temp_max": 9,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 81,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500151",
+      "name": "铜梁区",
+      "short_name": "铜梁",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 3,
+      "temp_max": 10,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 82,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500152",
+      "name": "潼南区",
+      "short_name": "潼南",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": 4,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500153",
+      "name": "荣昌区",
+      "short_name": "荣昌",
+      "region_group": "west",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": 2,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500154",
+      "name": "开州区",
+      "short_name": "开州",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": -1,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 80,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500155",
+      "name": "梁平区",
+      "short_name": "梁平",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 0,
+      "temp_max": 9,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 81,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500156",
+      "name": "武隆区",
+      "short_name": "武隆",
+      "region_group": "southeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": -3,
+      "temp_max": 10,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 82,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500229",
+      "name": "城口县",
+      "short_name": "城口",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": -2,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500230",
+      "name": "丰都县",
+      "short_name": "丰都",
+      "region_group": "central",
+      "weather": "低温阴雨",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": 4,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "low",
+      "risk_score": 44,
+      "primary_risk": "低温风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500231",
+      "name": "垫江县",
+      "short_name": "垫江",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 0,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 80,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500233",
+      "name": "忠县",
+      "short_name": "忠县",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": -3,
+      "temp_max": 9,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 81,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500235",
+      "name": "云阳县",
+      "short_name": "云阳",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": -2,
+      "temp_max": 10,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 82,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500236",
+      "name": "奉节县",
+      "short_name": "奉节",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": -1,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500237",
+      "name": "巫山县",
+      "short_name": "巫山",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 0,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500238",
+      "name": "巫溪县",
+      "short_name": "巫溪",
+      "region_group": "northeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": -3,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 80,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500240",
+      "name": "石柱土家族自治县",
+      "short_name": "石柱",
+      "region_group": "southeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 3,
+      "temp_min": -2,
+      "temp_max": 9,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 81,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500241",
+      "name": "秀山土家族苗族自治县",
+      "short_name": "秀山",
+      "region_group": "southeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 4,
+      "temp_min": -1,
+      "temp_max": 10,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 82,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500242",
+      "name": "酉阳土家族苗族自治县",
+      "short_name": "酉阳",
+      "region_group": "southeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 5,
+      "temp_min": 0,
+      "temp_max": 6,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 78,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    },
+    {
+      "code": "500243",
+      "name": "彭水苗族土家族自治县",
+      "short_name": "彭水",
+      "region_group": "southeast",
+      "weather": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_current": 2,
+      "temp_min": -3,
+      "temp_max": 7,
+      "precipitation": 2,
+      "precipitation_probability": 35,
+      "wind_direction": "偏北风",
+      "wind_level": 4,
+      "humidity": 79,
+      "visibility": 8,
+      "risk_level": "high",
+      "risk_score": 76,
+      "primary_risk": "道路结冰风险",
+      "risk_types": [
+        "low_risk"
+      ],
+      "is_focus": false,
+      "reason": "气温较低，高海拔和背阴路段需防范道路结冰。"
+    }
+  ],
+  "primary_risks": [
+    {
+      "id": "road_icing",
+      "type": "road_icing",
+      "title": "道路结冰风险",
+      "level": "high",
+      "score": 87,
+      "summary": "山区道路、桥梁和隧道口可能出现结冰。",
+      "affected_areas": [
+        "城口县",
+        "奉节县",
+        "巫山县",
+        "巫溪县",
+        "武隆区",
+        "石柱土家族自治县"
+      ],
+      "evidence": [
+        "高海拔地区气温低于0℃",
+        "夜间道路表面湿滑"
+      ],
+      "duration": "未来2至3天持续关注",
+      "priority": 1
+    },
+    {
+      "id": "cold_snow",
+      "type": "road_icing",
+      "title": "低温雨雪风险",
+      "level": "high",
+      "score": 80,
+      "summary": "高海拔地区有雨夹雪或小雪，局地可能出现积雪。",
+      "affected_areas": [
+        "城口县",
+        "巫溪县",
+        "武隆区",
+        "酉阳土家族苗族自治县"
+      ],
+      "evidence": [
+        "山区有雨夹雪或小雪",
+        "最低气温降至0℃以下"
+      ],
+      "duration": "未来2至3天",
+      "priority": 2
+    }
+  ],
+  "secondary_risks": [
+    {
+      "id": "traffic_accident",
+      "type": "traffic",
+      "title": "山区交通事故风险",
+      "level": "high",
+      "score": 78,
+      "summary": "结冰、积雪和低能见度可能增加车辆事故风险。",
+      "affected_areas": [
+        "山区公路",
+        "桥梁隧道口"
+      ],
+      "trigger": "低温雨雪叠加道路湿滑",
+      "insurance_focus": "关注车辆碰撞、道路救援和运输延误",
+      "priority": 1
+    },
+    {
+      "id": "agriculture_freeze",
+      "type": "agriculture_weather",
+      "title": "农业冻害风险",
+      "level": "moderate",
+      "score": 69,
+      "summary": "低温可能影响露地作物、经济林果和畜禽养殖。",
+      "affected_areas": [
+        "渝东北山区",
+        "渝东南山区"
+      ],
+      "trigger": "最低气温接近或低于0℃",
+      "insurance_focus": "关注农作物、设施大棚和养殖设备损失",
+      "priority": 2
+    },
+    {
+      "id": "facility_freeze",
+      "type": "road_icing",
+      "title": "企业管线冻损风险",
+      "level": "moderate",
+      "score": 60,
+      "summary": "裸露管线、阀门和消防设施存在冻结损坏可能。",
+      "affected_areas": [
+        "高海拔园区",
+        "山区企业"
+      ],
+      "trigger": "低温持续且保温措施不足",
+      "insurance_focus": "关注供水管线、生产设备和消防系统冻损",
+      "priority": 3
+    }
+  ],
+  "forecast_10d": [
+    {
+      "date": "2026-07-10",
+      "date_text": "7月10日",
+      "weekday": "星期五",
+      "weather_day": "雨夹雪",
+      "weather_night": "小雪",
+      "weather_code": "cold_snow",
+      "temp_min": -2,
+      "temp_max": 7,
+      "precipitation": 6,
+      "precipitation_probability": 70,
+      "wind_level": 4,
+      "main_risk": "road_icing",
+      "risk_level": "high",
+      "is_extreme": true,
+      "note": "低温雨雪过程第1天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-11",
+      "date_text": "7月11日",
+      "weekday": "星期六",
+      "weather_day": "小雪",
+      "weather_night": "雪",
+      "weather_code": "cold_snow",
+      "temp_min": -3,
+      "temp_max": 6,
+      "precipitation": 4,
+      "precipitation_probability": 65,
+      "wind_level": 4,
+      "main_risk": "road_icing",
+      "risk_level": "very_high",
+      "is_extreme": true,
+      "note": "低温雨雪过程第2天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-12",
+      "date_text": "7月12日",
+      "weekday": "星期日",
+      "weather_day": "阴",
+      "weather_night": "雨夹雪",
+      "weather_code": "cold_snow",
+      "temp_min": -1,
+      "temp_max": 8,
+      "precipitation": 2,
+      "precipitation_probability": 45,
+      "wind_level": 4,
+      "main_risk": "road_icing",
+      "risk_level": "high",
+      "is_extreme": true,
+      "note": "低温雨雪过程第3天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-13",
+      "date_text": "7月13日",
+      "weekday": "星期一",
+      "weather_day": "多云",
+      "weather_night": "晴",
+      "weather_code": "cold_snow",
+      "temp_min": 1,
+      "temp_max": 10,
+      "precipitation": 1,
+      "precipitation_probability": 30,
+      "wind_level": 4,
+      "main_risk": "low_risk",
+      "risk_level": "moderate",
+      "is_extreme": false,
+      "note": "低温雨雪过程第4天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-14",
+      "date_text": "7月14日",
+      "weekday": "星期二",
+      "weather_day": "多云",
+      "weather_night": "晴",
+      "weather_code": "cold_snow",
+      "temp_min": 2,
+      "temp_max": 12,
+      "precipitation": 0,
+      "precipitation_probability": 20,
+      "wind_level": 4,
+      "main_risk": "low_risk",
+      "risk_level": "low",
+      "is_extreme": false,
+      "note": "低温雨雪过程第5天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-15",
+      "date_text": "7月15日",
+      "weekday": "星期三",
+      "weather_day": "晴",
+      "weather_night": "多云",
+      "weather_code": "cold_snow",
+      "temp_min": 3,
+      "temp_max": 13,
+      "precipitation": 0,
+      "precipitation_probability": 15,
+      "wind_level": 4,
+      "main_risk": "low_risk",
+      "risk_level": "low",
+      "is_extreme": false,
+      "note": "低温雨雪过程第6天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-16",
+      "date_text": "7月16日",
+      "weekday": "星期四",
+      "weather_day": "多云",
+      "weather_night": "晴",
+      "weather_code": "cold_snow",
+      "temp_min": 4,
+      "temp_max": 14,
+      "precipitation": 1,
+      "precipitation_probability": 20,
+      "wind_level": 4,
+      "main_risk": "low_risk",
+      "risk_level": "low",
+      "is_extreme": false,
+      "note": "低温雨雪过程第7天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-17",
+      "date_text": "7月17日",
+      "weekday": "星期五",
+      "weather_day": "阴",
+      "weather_night": "小雨",
+      "weather_code": "cold_snow",
+      "temp_min": 5,
+      "temp_max": 15,
+      "precipitation": 3,
+      "precipitation_probability": 35,
+      "wind_level": 4,
+      "main_risk": "traffic",
+      "risk_level": "moderate",
+      "is_extreme": false,
+      "note": "低温雨雪过程第8天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-18",
+      "date_text": "7月18日",
+      "weekday": "星期六",
+      "weather_day": "多云",
+      "weather_night": "晴",
+      "weather_code": "cold_snow",
+      "temp_min": 4,
+      "temp_max": 13,
+      "precipitation": 2,
+      "precipitation_probability": 30,
+      "wind_level": 4,
+      "main_risk": "traffic",
+      "risk_level": "moderate",
+      "is_extreme": false,
+      "note": "低温雨雪过程第9天，关注道路结冰和防寒保暖。"
+    },
+    {
+      "date": "2026-07-19",
+      "date_text": "7月19日",
+      "weekday": "星期日",
+      "weather_day": "多云",
+      "weather_night": "多云",
+      "weather_code": "cold_snow",
+      "temp_min": 5,
+      "temp_max": 15,
+      "precipitation": 0,
+      "precipitation_probability": 15,
+      "wind_level": 4,
+      "main_risk": "low_risk",
+      "risk_level": "low",
+      "is_extreme": false,
+      "note": "低温雨雪过程第10天，关注道路结冰和防寒保暖。"
+    }
+  ],
+  "guidance": {
+    "corporate": {
+      "title": "团体客户 / 企业客户防灾指引",
+      "summary": "重点防范道路结冰、设备冻损和运输中断。",
+      "items": [
+        {
+          "text": "检查裸露管线、阀门和消防设施。",
+          "priority": 1,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "山区运输车辆配备防滑链。",
+          "priority": 2,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "暂停结冰路段高风险作业。",
+          "priority": 3,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "做好停电停水应急准备。",
+          "priority": 4,
+          "related_risk": "cold_snow"
+        }
+      ]
+    },
+    "agriculture": {
+      "title": "农业客户防寒防冻指引",
+      "summary": "加强作物、设施农业和畜禽养殖保温。",
+      "items": [
+        {
+          "text": "露地作物及时覆盖防寒。",
+          "priority": 1,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "大棚加固并检查供暖设备。",
+          "priority": 2,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "畜禽圈舍做好保温和通风。",
+          "priority": 3,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "留存冻害范围和损失影像。",
+          "priority": 4,
+          "related_risk": "cold_snow"
+        }
+      ]
+    },
+    "personal": {
+      "title": "个人客户低温防灾指引",
+      "summary": "注意道路结冰和低温健康风险。",
+      "items": [
+        {
+          "text": "山区驾车减速并准备防滑链。",
+          "priority": 1,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "老人儿童注意防寒保暖。",
+          "priority": 2,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "安全使用取暖和燃气设备。",
+          "priority": 3,
+          "related_risk": "cold_snow"
+        },
+        {
+          "text": "发生财产损失及时联系95585。",
+          "priority": 4,
+          "related_risk": "cold_snow"
+        }
+      ]
+    }
+  },
+  "service": {
+    "hotline": "95585",
+    "hotline_label": "中华财险全国统一服务热线",
+    "hotline_description": "如遇气象灾害造成财产损失，可通过95585咨询报案、查勘和理赔服务。",
+    "report_tip": "发生车辆涉水、房屋进水、农险受灾或企业财产损失时，请在确保安全后及时留存现场照片、视频和受损清单。",
+    "wechat_label": "中华财险重庆分公司微信公众号"
+  },
+  "sources": [
+    {
+      "name": "情景模拟数据集",
+      "type": "mock_dataset",
+      "status": "normal",
+      "description": "由本地完整数据模型生成，用于开发测试和页面验收。"
+    },
+    {
+      "name": "官方数据接口",
+      "type": "planned_official_source",
+      "status": "not_connected",
+      "description": "当前尚未接入真实官方气象数据。"
+    }
+  ],
+  "disclaimer": {
+    "mock_data_notice": "当前版本为开发测试阶段模拟数据，不代表2026年7月10日真实官方气象实况或正式预警结论。",
+    "usage_notice": "本数据用于验证中华财险重庆分公司气象风险日报自动生成平台的信息架构、页面生成和历史归档能力，不作为公众出行、生产调度或理赔定责依据。",
+    "data_freshness_notice": "正式上线后应以重庆市气象台、中国气象局等官方发布信息为准，并在页面中展示真实数据更新时间和来源状态。",
+    "content": "当前版本全部气象、预警、风险和防灾指引均为开发测试模拟内容，不代表真实官方气象实况或正式预警结论，正式发布前应以重庆市气象台、中国气象局等官方信息为准。"
+  }
+}

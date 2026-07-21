@@ -1,0 +1,48 @@
+# Codex 和本地验证产物
+.verification/
+screenshots/
+test-screenshots/
+*.debug.png
+*.test.png
+
+# Python 运行缓存和测试缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# 本地环境和服务器缓存
+.venv/
+venv/
+.cache/
+.http-server/
+tmp/
+temp/
+logs/
+*.log
+*.tmp
+*.bak
+
+# 环境变量、凭证和密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# 系统和编辑器临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

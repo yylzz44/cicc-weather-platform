@@ -1,0 +1,21 @@
+{
+  "asset_id": "chongqing-administrative-2026",
+  "title": "重庆市地图(行政区划1)",
+  "administrative_division_version": "cq_2026_current",
+  "district_count": 37,
+  "source_organization": "重庆市规划和自然资源局重庆市标准地图服务",
+  "source_service": "重庆市标准地图服务",
+  "source_page": "https://yuditu.com/bzdt/index.html?Name=%E9%87%8D%E5%BA%86%E5%B8%82%E5%9C%B0%E5%9B%BE%28%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%921%29",
+  "download_url": "https://yuditu.com/bzdt/data/%E9%87%8D%E5%BA%86%E5%B8%82%E5%9C%B0%E5%9B%BE(%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%88%921).jpg",
+  "retrieved_at": "2026-07-13",
+  "content_type": "image/jpeg",
+  "file_size_bytes": 2107542,
+  "sha256": "2bb00c7f995b391554385bb64e79ff5038428aad50e2eb8e53abf19848775148",
+  "image_width": 2718,
+  "image_height": 2422,
+  "review_number": null,
+  "review_number_verification": "not_machine_verified",
+  "modification_status": "original_unmodified",
+  "public_release_status": "development_only_pending_compliance_confirmation",
+  "usage_note": "官方JPG原图保持不变，页面风险标记为独立网页叠加层；正式对外发布前仍需确认标注、审图和专题信息叠加要求。"
+}
